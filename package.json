@@ -3,7 +3,25 @@
   "workspaces": [
     "packages/*"
   ],
+  "scripts": {
+    "build": "npm run build -w @json-feed-types/common && npm run build -w @json-feed-types/1_1",
+    "dev": "npm run dev --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present",
+    "version:patch": "npm version patch --workspaces --no-git-tag-version",
+    "version:minor": "npm version minor --workspaces --no-git-tag-version",
+    "version:major": "npm version major --workspaces --no-git-tag-version",
+    "release:patch": "npm run version:patch && npm run build && git add . && git commit -m 'chore: bump patch version' && git tag v$(node -p \"require('./packages/common/package.json').version\")",
+    "release:minor": "npm run version:minor && npm run build && git add . && git commit -m 'chore: bump minor version' && git tag v$(node -p \"require('./packages/common/package.json').version\")",
+    "release:major": "npm run version:major && npm run build && git add . && git commit -m 'chore: bump major version' && git tag v$(node -p \"require('./packages/common/package.json').version\")",
+    "prepack": "npm run build",
+    "test": "npm test --workspaces --if-present"
+  },
   "devDependencies": {
-    "prettier": "^2.4.1"
+    "@rollup/plugin-typescript": "^11.1.6",
+    "@types/node": "^20.14.2",
+    "prettier": "^3.6.2",
+    "rollup": "^4.18.0",
+    "tslib": "^2.6.2",
+    "typescript": "^5.4.5"
   }
 }
